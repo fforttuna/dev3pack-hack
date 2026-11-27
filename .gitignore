@@ -1,0 +1,17 @@
+# Llaves y secretos: NUNCA al repo público
+.env
+.env.*
+!.env.example
+*-keypair.json
+id.json
+*.pem
+.claude/settings.local.json
+
+# Compilados y dependencias
+node_modules/
+target/
+.anchor/
+test-ledger/
+.next/
+dist/
+.vercel/
