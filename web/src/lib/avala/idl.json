@@ -1,0 +1,1600 @@
+{
+  "address": "GRsULcg9bmZWcTiubKwP8GxdQFm1J2Ny7TXrpGratwd8",
+  "metadata": {
+    "name": "avala",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Created with Anchor"
+  },
+  "instructions": [
+    {
+      "name": "accept_record",
+      "docs": [
+        "La trabajadora nombrada acepta la constancia."
+      ],
+      "discriminator": [
+        15,
+        202,
+        100,
+        202,
+        166,
+        252,
+        134,
+        88
+      ],
+      "accounts": [
+        {
+          "name": "worker",
+          "docs": [
+            "Solo la trabajadora nombrada en la constancia."
+          ],
+          "signer": true,
+          "relations": [
+            "record"
+          ]
+        },
+        {
+          "name": "record",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  99,
+                  111,
+                  114,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "record.operator",
+                "account": "Record"
+              },
+              {
+                "kind": "account",
+                "path": "record.index",
+                "account": "Record"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "authorize_operator",
+      "docs": [
+        "La administradora da permiso de firmar a una billetera."
+      ],
+      "discriminator": [
+        47,
+        74,
+        212,
+        42,
+        172,
+        7,
+        235,
+        170
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "docs": [
+            "Solo la administradora de la red puede autorizar."
+          ],
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "network"
+          ]
+        },
+        {
+          "name": "network",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  101,
+                  116,
+                  119,
+                  111,
+                  114,
+                  107
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "network.authority",
+                "account": "Network"
+              }
+            ]
+          }
+        },
+        {
+          "name": "wallet",
+          "docs": [
+            "Billetera que recibe el permiso de firmar. No necesita firmar aquí."
+          ]
+        },
+        {
+          "name": "operator",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  112,
+                  101,
+                  114,
+                  97,
+                  116,
+                  111,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "network"
+              },
+              {
+                "kind": "account",
+                "path": "wallet"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "cancel_booking",
+      "docs": [
+        "La guía cancela: la garantía vuelve al turista."
+      ],
+      "discriminator": [
+        139,
+        162,
+        116,
+        202,
+        78,
+        140,
+        139,
+        90
+      ],
+      "accounts": [
+        {
+          "name": "guide",
+          "signer": true,
+          "relations": [
+            "booking"
+          ]
+        },
+        {
+          "name": "booking",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  111,
+                  111,
+                  107,
+                  105,
+                  110,
+                  103
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "booking.record",
+                "account": "Booking"
+              },
+              {
+                "kind": "account",
+                "path": "booking.tourist",
+                "account": "Booking"
+              },
+              {
+                "kind": "account",
+                "path": "booking.nonce",
+                "account": "Booking"
+              }
+            ]
+          }
+        },
+        {
+          "name": "tourist",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "confirm_tour",
+      "docs": [
+        "El turista confirma el tour: la garantía pasa a la guía y suma al contador."
+      ],
+      "discriminator": [
+        105,
+        190,
+        99,
+        153,
+        64,
+        252,
+        206,
+        42
+      ],
+      "accounts": [
+        {
+          "name": "tourist",
+          "signer": true,
+          "relations": [
+            "booking"
+          ]
+        },
+        {
+          "name": "record",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  99,
+                  111,
+                  114,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "record.operator",
+                "account": "Record"
+              },
+              {
+                "kind": "account",
+                "path": "record.index",
+                "account": "Record"
+              }
+            ]
+          },
+          "relations": [
+            "booking"
+          ]
+        },
+        {
+          "name": "booking",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  111,
+                  111,
+                  107,
+                  105,
+                  110,
+                  103
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "record"
+              },
+              {
+                "kind": "account",
+                "path": "booking.tourist",
+                "account": "Booking"
+              },
+              {
+                "kind": "account",
+                "path": "booking.nonce",
+                "account": "Booking"
+              }
+            ]
+          }
+        },
+        {
+          "name": "guide",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "create_network",
+      "docs": [
+        "Inscribe una red a nombre de quien firma."
+      ],
+      "discriminator": [
+        150,
+        71,
+        176,
+        201,
+        244,
+        144,
+        46,
+        173
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "docs": [
+            "Quien crea la red pasa a ser su administradora y paga la cuenta."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "network",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  101,
+                  116,
+                  119,
+                  111,
+                  114,
+                  107
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "issue_record",
+      "docs": [
+        "Una operadora activa emite una constancia en estado Pendiente."
+      ],
+      "discriminator": [
+        52,
+        77,
+        222,
+        95,
+        135,
+        154,
+        65,
+        82
+      ],
+      "accounts": [
+        {
+          "name": "operator_wallet",
+          "docs": [
+            "Billetera de la operadora: firma y paga la cuenta de la constancia."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "network"
+        },
+        {
+          "name": "operator",
+          "docs": [
+            "Si la billetera nunca fue autorizada, esta cuenta no existe y la",
+            "transacción falla. Si fue desactivada, falla con OperatorNotActive."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  112,
+                  101,
+                  114,
+                  97,
+                  116,
+                  111,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "network"
+              },
+              {
+                "kind": "account",
+                "path": "operator_wallet"
+              }
+            ]
+          }
+        },
+        {
+          "name": "record",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  99,
+                  111,
+                  114,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "operator"
+              },
+              {
+                "kind": "account",
+                "path": "operator.record_count",
+                "account": "Operator"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "content_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "worker",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "open_booking",
+      "docs": [
+        "El turista deposita una garantía sobre una constancia aceptada."
+      ],
+      "discriminator": [
+        97,
+        133,
+        29,
+        237,
+        247,
+        195,
+        141,
+        141
+      ],
+      "accounts": [
+        {
+          "name": "tourist",
+          "docs": [
+            "El turista firma, deposita la garantía y paga la renta de la reserva."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "record",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  99,
+                  111,
+                  114,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "record.operator",
+                "account": "Record"
+              },
+              {
+                "kind": "account",
+                "path": "record.index",
+                "account": "Record"
+              }
+            ]
+          }
+        },
+        {
+          "name": "booking",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  111,
+                  111,
+                  107,
+                  105,
+                  110,
+                  103
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "record"
+              },
+              {
+                "kind": "account",
+                "path": "tourist"
+              },
+              {
+                "kind": "arg",
+                "path": "nonce"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "nonce",
+          "type": "u64"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "deadline",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "revoke_record",
+      "docs": [
+        "La operadora emisora revoca la constancia (queda marcada, no se borra)."
+      ],
+      "discriminator": [
+        27,
+        245,
+        56,
+        95,
+        212,
+        150,
+        202,
+        38
+      ],
+      "accounts": [
+        {
+          "name": "operator_wallet",
+          "docs": [
+            "Solo la operadora que emitió la constancia (aunque ya esté desactivada)."
+          ],
+          "signer": true,
+          "relations": [
+            "record"
+          ]
+        },
+        {
+          "name": "record",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  99,
+                  111,
+                  114,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "record.operator",
+                "account": "Record"
+              },
+              {
+                "kind": "account",
+                "path": "record.index",
+                "account": "Record"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "set_operator_active",
+      "docs": [
+        "La administradora activa o desactiva a una operadora."
+      ],
+      "discriminator": [
+        153,
+        135,
+        58,
+        208,
+        49,
+        84,
+        121,
+        132
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "network"
+          ]
+        },
+        {
+          "name": "network",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  101,
+                  116,
+                  119,
+                  111,
+                  114,
+                  107
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "network.authority",
+                "account": "Network"
+              }
+            ]
+          }
+        },
+        {
+          "name": "operator",
+          "docs": [
+            "Las semillas atan la operadora a esta red."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  112,
+                  101,
+                  114,
+                  97,
+                  116,
+                  111,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "network"
+              },
+              {
+                "kind": "account",
+                "path": "operator.wallet",
+                "account": "Operator"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "active",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "settle_expired_booking",
+      "docs": [
+        "Pasado el plazo, la guía o el turista reparten la garantía por mitades."
+      ],
+      "discriminator": [
+        68,
+        30,
+        108,
+        54,
+        184,
+        236,
+        246,
+        49
+      ],
+      "accounts": [
+        {
+          "name": "caller",
+          "docs": [
+            "La guía o el turista de esta reserva; nadie más."
+          ],
+          "signer": true
+        },
+        {
+          "name": "booking",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  111,
+                  111,
+                  107,
+                  105,
+                  110,
+                  103
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "booking.record",
+                "account": "Booking"
+              },
+              {
+                "kind": "account",
+                "path": "booking.tourist",
+                "account": "Booking"
+              },
+              {
+                "kind": "account",
+                "path": "booking.nonce",
+                "account": "Booking"
+              }
+            ]
+          }
+        },
+        {
+          "name": "guide",
+          "writable": true
+        },
+        {
+          "name": "tourist",
+          "writable": true
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Booking",
+      "discriminator": [
+        147,
+        50,
+        61,
+        138,
+        208,
+        21,
+        254,
+        156
+      ]
+    },
+    {
+      "name": "Network",
+      "discriminator": [
+        51,
+        5,
+        209,
+        183,
+        60,
+        99,
+        156,
+        251
+      ]
+    },
+    {
+      "name": "Operator",
+      "discriminator": [
+        219,
+        31,
+        188,
+        145,
+        69,
+        139,
+        204,
+        117
+      ]
+    },
+    {
+      "name": "Record",
+      "discriminator": [
+        254,
+        233,
+        117,
+        252,
+        76,
+        166,
+        146,
+        139
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "BookingCancelled",
+      "discriminator": [
+        110,
+        78,
+        189,
+        66,
+        49,
+        189,
+        33,
+        196
+      ]
+    },
+    {
+      "name": "BookingOpened",
+      "discriminator": [
+        147,
+        215,
+        11,
+        160,
+        239,
+        219,
+        7,
+        154
+      ]
+    },
+    {
+      "name": "BookingSettled",
+      "discriminator": [
+        111,
+        232,
+        188,
+        40,
+        82,
+        170,
+        192,
+        62
+      ]
+    },
+    {
+      "name": "NetworkCreated",
+      "discriminator": [
+        164,
+        212,
+        129,
+        27,
+        28,
+        58,
+        190,
+        118
+      ]
+    },
+    {
+      "name": "OperatorActiveChanged",
+      "discriminator": [
+        253,
+        157,
+        167,
+        199,
+        100,
+        12,
+        9,
+        169
+      ]
+    },
+    {
+      "name": "OperatorAuthorized",
+      "discriminator": [
+        43,
+        164,
+        8,
+        60,
+        127,
+        53,
+        18,
+        18
+      ]
+    },
+    {
+      "name": "RecordAccepted",
+      "discriminator": [
+        155,
+        162,
+        236,
+        69,
+        102,
+        240,
+        185,
+        51
+      ]
+    },
+    {
+      "name": "RecordIssued",
+      "discriminator": [
+        44,
+        242,
+        204,
+        114,
+        101,
+        237,
+        254,
+        224
+      ]
+    },
+    {
+      "name": "RecordRevoked",
+      "discriminator": [
+        213,
+        8,
+        157,
+        192,
+        120,
+        99,
+        48,
+        114
+      ]
+    },
+    {
+      "name": "TourConfirmed",
+      "discriminator": [
+        229,
+        187,
+        248,
+        117,
+        202,
+        99,
+        245,
+        29
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "NotNetworkAuthority",
+      "msg": "No eres la administradora de esta red"
+    },
+    {
+      "code": 6001,
+      "name": "OperatorNotActive",
+      "msg": "La operadora no está autorizada en esta red o está desactivada"
+    },
+    {
+      "code": 6002,
+      "name": "NotRecordIssuer",
+      "msg": "Solo la operadora que emitió la constancia puede revocarla"
+    },
+    {
+      "code": 6003,
+      "name": "NotRecordWorker",
+      "msg": "Solo la trabajadora nombrada puede aceptar esta constancia"
+    },
+    {
+      "code": 6004,
+      "name": "RecordAlreadyAccepted",
+      "msg": "La constancia ya fue aceptada"
+    },
+    {
+      "code": 6005,
+      "name": "RecordRevoked",
+      "msg": "La constancia está revocada"
+    },
+    {
+      "code": 6006,
+      "name": "InvalidName",
+      "msg": "El nombre es demasiado largo o está vacío"
+    },
+    {
+      "code": 6007,
+      "name": "InvalidContentHash",
+      "msg": "La huella del texto no puede estar vacía"
+    },
+    {
+      "code": 6008,
+      "name": "CounterOverflow",
+      "msg": "Un contador llegó a su máximo"
+    },
+    {
+      "code": 6009,
+      "name": "BookingNotOpen",
+      "msg": "La reserva no está abierta"
+    },
+    {
+      "code": 6010,
+      "name": "BookingNotExpired",
+      "msg": "Aún no vence el plazo de la reserva"
+    },
+    {
+      "code": 6011,
+      "name": "DeadlineNotInFuture",
+      "msg": "El plazo debe estar en el futuro"
+    },
+    {
+      "code": 6012,
+      "name": "DeadlineTooFar",
+      "msg": "El plazo está demasiado lejos (máximo un año)"
+    },
+    {
+      "code": 6013,
+      "name": "InvalidAmount",
+      "msg": "El monto de la garantía no es válido"
+    },
+    {
+      "code": 6014,
+      "name": "OnlyBookingTourist",
+      "msg": "Solo el turista de esta reserva puede confirmar el tour"
+    },
+    {
+      "code": 6015,
+      "name": "OnlyGuideCanCancel",
+      "msg": "Solo la guía puede cancelar la reserva"
+    },
+    {
+      "code": 6016,
+      "name": "OnlyPartiesCanSettle",
+      "msg": "Solo la guía o el turista pueden cerrar la reserva vencida"
+    },
+    {
+      "code": 6017,
+      "name": "RecordNotAccepted",
+      "msg": "La constancia debe estar aceptada para reservar"
+    },
+    {
+      "code": 6018,
+      "name": "TouristIsGuide",
+      "msg": "El turista no puede ser la misma persona que la guía"
+    },
+    {
+      "code": 6019,
+      "name": "WrongGuideAccount",
+      "msg": "La cuenta de la guía no coincide con la de la reserva"
+    },
+    {
+      "code": 6020,
+      "name": "WrongTouristAccount",
+      "msg": "La cuenta del turista no coincide con la de la reserva"
+    },
+    {
+      "code": 6021,
+      "name": "BookingRecordMismatch",
+      "msg": "La reserva no corresponde a esta constancia"
+    },
+    {
+      "code": 6022,
+      "name": "InsufficientEscrow",
+      "msg": "La garantía no alcanza para este movimiento"
+    },
+    {
+      "code": 6023,
+      "name": "AmountBelowMinimum",
+      "msg": "La garantía es menor al mínimo permitido"
+    }
+  ],
+  "types": [
+    {
+      "name": "Booking",
+      "docs": [
+        "Reserva con garantía. Los lamports de la garantía quedan retenidos en esta",
+        "misma cuenta (propiedad del programa), además de su renta. La cuenta nunca",
+        "se cierra: queda como registro y su renta permanece.",
+        "Seeds: [\"booking\", record, tourist, nonce en little-endian]"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "record",
+            "type": "pubkey"
+          },
+          {
+            "name": "tourist",
+            "type": "pubkey"
+          },
+          {
+            "name": "guide",
+            "docs": [
+              "Quien cobra: la trabajadora de la constancia (record.worker)."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "deadline",
+            "type": "i64"
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "BookingStatus"
+              }
+            }
+          },
+          {
+            "name": "created_at",
+            "type": "i64"
+          },
+          {
+            "name": "closed_at",
+            "type": {
+              "option": "i64"
+            }
+          },
+          {
+            "name": "nonce",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "BookingCancelled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "booking",
+            "type": "pubkey"
+          },
+          {
+            "name": "paid_to_guide",
+            "type": "u64"
+          },
+          {
+            "name": "paid_to_tourist",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "BookingOpened",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "booking",
+            "type": "pubkey"
+          },
+          {
+            "name": "record",
+            "type": "pubkey"
+          },
+          {
+            "name": "tourist",
+            "type": "pubkey"
+          },
+          {
+            "name": "guide",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "deadline",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "BookingSettled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "booking",
+            "type": "pubkey"
+          },
+          {
+            "name": "paid_to_guide",
+            "type": "u64"
+          },
+          {
+            "name": "paid_to_tourist",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "BookingStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Open"
+          },
+          {
+            "name": "Completed"
+          },
+          {
+            "name": "Cancelled"
+          },
+          {
+            "name": "Split"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Network",
+      "docs": [
+        "Red de operadoras. Una por administradora.",
+        "Seeds: [\"network\", authority]"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "operator_count",
+            "type": "u32"
+          },
+          {
+            "name": "created_at",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "NetworkCreated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "network",
+            "type": "pubkey"
+          },
+          {
+            "name": "authority",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Operator",
+      "docs": [
+        "Permiso de una billetera para firmar constancias dentro de una red.",
+        "Seeds: [\"operator\", network, wallet]"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "network",
+            "type": "pubkey"
+          },
+          {
+            "name": "wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "active",
+            "type": "bool"
+          },
+          {
+            "name": "record_count",
+            "type": "u64"
+          },
+          {
+            "name": "authorized_at",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OperatorActiveChanged",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "network",
+            "type": "pubkey"
+          },
+          {
+            "name": "operator",
+            "type": "pubkey"
+          },
+          {
+            "name": "active",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OperatorAuthorized",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "network",
+            "type": "pubkey"
+          },
+          {
+            "name": "operator",
+            "type": "pubkey"
+          },
+          {
+            "name": "wallet",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Record",
+      "docs": [
+        "Constancia de experiencia laboral. Solo guarda wallets, la huella",
+        "SHA-256 del texto (calculada fuera de la cadena), estado y fechas.",
+        "Seeds: [\"record\", operator, index en little-endian]"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "network",
+            "type": "pubkey"
+          },
+          {
+            "name": "operator",
+            "type": "pubkey"
+          },
+          {
+            "name": "operator_wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "worker",
+            "type": "pubkey"
+          },
+          {
+            "name": "content_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "RecordStatus"
+              }
+            }
+          },
+          {
+            "name": "issued_at",
+            "type": "i64"
+          },
+          {
+            "name": "accepted_at",
+            "type": {
+              "option": "i64"
+            }
+          },
+          {
+            "name": "revoked_at",
+            "type": {
+              "option": "i64"
+            }
+          },
+          {
+            "name": "tourist_confirmations",
+            "docs": [
+              "Tours confirmados por el turista con la garantía ya pagada a la guía."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "index",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RecordAccepted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "record",
+            "type": "pubkey"
+          },
+          {
+            "name": "worker",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RecordIssued",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "record",
+            "type": "pubkey"
+          },
+          {
+            "name": "operator",
+            "type": "pubkey"
+          },
+          {
+            "name": "worker",
+            "type": "pubkey"
+          },
+          {
+            "name": "content_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "index",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RecordRevoked",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "record",
+            "type": "pubkey"
+          },
+          {
+            "name": "operator_wallet",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RecordStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Pending"
+          },
+          {
+            "name": "Accepted"
+          },
+          {
+            "name": "Revoked"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TourConfirmed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "booking",
+            "type": "pubkey"
+          },
+          {
+            "name": "paid_to_guide",
+            "type": "u64"
+          },
+          {
+            "name": "paid_to_tourist",
+            "type": "u64"
+          },
+          {
+            "name": "tourist_confirmations",
+            "type": "u32"
+          },
+          {
+            "name": "counted",
+            "docs": [
+              "false si la constancia estaba revocada: se pagó, pero no se sumó."
+            ],
+            "type": "bool"
+          }
+        ]
+      }
+    }
+  ]
+}
